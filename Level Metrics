@@ -1,0 +1,79 @@
+How Report Filters and Metrics Talk to Each Other: A Simple Guide
+
+1. Introduction: Think of it Like a Recipe
+
+Welcome to the world of data reporting! Getting started can feel complex, but many core ideas are quite simple when you break them down.
+
+Imagine you're following a recipe to bake a cake. The report you want to build is the final cake. A metric, like 'Total Sales', is the final result, and a filter, like 'Only use ingredients from 2024', is a specific instruction in that recipe. Now, what if the recipe had a special note attached to the 'Total Sales' calculation? This note could tell the chef one of three things: follow the '2024 only' instruction exactly, ignore it completely, or adapt it in a special way.
+
+This is exactly how filters and metrics interact in a report. Let's look at the components involved.
+
+2. The Two Key Players: Filters and Metrics
+
+In any report, you're primarily working with two key components that need to communicate with each other.
+
+* Report Filter A Report Filter is a rule that tells the report what data to include in its final output, like Year = 2004.
+* Metric A Metric is the calculation you want to see based on that data, such as calculating the total Level Profit.
+
+How these two players interact isn't always the same; it depends on a special setting that acts as a controller.
+
+3. The Controller: The "Filtering Setting"
+
+A special setting on a metric, called the Filtering setting, acts as a controller. It "governs the relationship between the report filter and the calculation of the metric." This setting determines exactly how the metric should respond to the rules laid out by the report filter.
+
+Here are the three most important filtering options:
+
+* Standard: Follows the report filter's rules exactly.
+* Absolute: Adapts the filter's rules in a specific way.
+* Ignore: Completely ignores the report filter's rules.
+
+Let's take a closer look at how each of these behaviors works.
+
+4. A Closer Look: The Three Main Filtering Behaviors
+
+Each filtering setting tells the metric to behave in a distinct way when it encounters the report's main filter.
+
+4.1. Standard Filtering: The Rule Follower
+
+This is the default, most common behavior. With Standard filtering, the system "allows the report filter to interact as usual in the metric calculation." This simply means the metric is calculated using only the data that matches the filter. If the report filter says "Year = 2004," a metric with standard filtering will only calculate its value using data from 2004.
+
+4.2. Ignore Filtering: The Rule Breaker
+
+The Ignore setting does exactly what its name implies: it tells the metric to completely ignore the report filter. When this setting is used, the report filter "does not appear anywhere in the SQL" and the system "omits filtering criteria." This is incredibly useful when you want to compare a filtered value to a grand total. For example, you could show sales for 2024 next to the sales for all years to see how 2024 performed in context. This works by removing any report filtering criteria related to the metric's target attributes, including parents like 'Year' or children.
+
+4.3. Absolute Filtering: The Smart Adapter
+
+The Absolute setting is more nuanced. Its purpose is to "change the filter" and "raise it to the level of the target, if possible." Its behavior depends entirely on the relationship between the attribute in the report filter (e.g., Year) and the attributes shown on the report itself (e.g., Quarter, Month).
+
+In our upcoming example, you’ll see it behaves just like Standard filtering. This happens because the filter attribute (Year) is a parent of the report attributes (Quarter and Month). Because the filter is already at a higher level than the report's details, the setting doesn't need to change anything, and the results remain the same.
+
+To make these abstract ideas more concrete, let's look at a simple, practical example.
+
+5. Let's See It in Action: A Simple Example
+
+Imagine we have a report with the following setup:
+
+* Report Filter: Year = 2004
+* Metric: Level Profit
+* Attributes on Report: Quarter & Month
+
+Our goal is to see the profit for each quarter and month. Here is how the Level Profit metric would behave depending on its filtering setting.
+
+Filtering Setting	How it Treats the "Year = 2004" Filter	What You See on the Report
+Standard	Follows the rule exactly.	Profit data is shown only for the Quarters and Months within 2004.
+Absolute	Adapts the filter, but since the Year filter is a parent of the report's Quarter and Month attributes, the behavior is identical to Standard.	The results are unchanged and remain the same as Standard. Only 2004 data is shown.
+Ignore	Breaks the rule and ignores it.	Profit data is shown for 2003 and 2004, because the filter for Year (a parent of Quarter and Month) is removed from the metric calculation.
+
+Now that you can see the difference in the final output, let's summarize why having these options is so powerful.
+
+6. The Key Takeaway: Why Does This Matter?
+
+Having different filtering options is all about giving you, the report creator, precise control over your calculations. It allows you to answer more complex questions by defining exactly how each number on your report should be calculated.
+
+Understanding these settings means you can choose whether a metric on your report should be:
+
+* A focused calculation that respects the report's main filter (Standard).
+* A broad, unfiltered total that provides context (Ignore).
+* A smart calculation that adapts the filter based on the report's structure (Absolute).
+
+Mastering this concept is a key step in building more insightful reports. As you grow, you can explore more examples in resources like the "Advanced Reporting Guide."
